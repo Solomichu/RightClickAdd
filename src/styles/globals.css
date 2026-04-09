@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+/* ── Windows 11 Light (WinUI 3) ── */
+:root[data-theme="light"] {
+  --bg-app: #f3f3f3;
+  --bg-solid: #ffffff;
+  --bg-card: #fbfbfb;
+  --bg-card-hover: #f5f5f5;
+  --bg-card-active: #efefef;
+  --bg-subtle: rgba(0, 0, 0, 0.024);
+  --bg-overlay: rgba(0, 0, 0, 0.30);
+
+  --stroke: #e5e5e5;
+  --stroke-card: #e0e0e0;
+  --stroke-subtle: #ebebeb;
+  --stroke-focus: #005fb7;
+
+  --text-primary: #1a1a1a;
+  --text-secondary: #5d5d5d;
+  --text-tertiary: #9d9d9d;
+  --text-on-accent: #ffffff;
+
+  --accent: #005fb7;
+  --accent-hover: #004e9a;
+  --accent-dim: rgba(0, 95, 183, 0.08);
+  --accent-subtle: rgba(0, 95, 183, 0.06);
+
+  --danger: #c42b1c;
+  --danger-dim: rgba(196, 43, 28, 0.08);
+
+  --toggle-on: #005fb7;
+  --toggle-off-bg: transparent;
+  --toggle-off-border: #848484;
+  --toggle-thumb: #1a1a1a;
+  --toggle-thumb-on: #ffffff;
+
+  --badge-bg: rgba(0, 0, 0, 0.04);
+  --badge-text: #5d5d5d;
+
+  --scrollbar-thumb: rgba(0, 0, 0, 0.2);
+  --shadow-card: 0 1px 4px rgba(0, 0, 0, 0.06);
+  --shadow-flyout: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+
+/* ── Windows 11 Dark (WinUI 3) ── */
+:root[data-theme="dark"] {
+  --bg-app: #202020;
+  --bg-solid: #2d2d2d;
+  --bg-card: #2d2d2d;
+  --bg-card-hover: #333333;
+  --bg-card-active: #2a2a2a;
+  --bg-subtle: rgba(255, 255, 255, 0.035);
+  --bg-overlay: rgba(0, 0, 0, 0.50);
+
+  --stroke: #3d3d3d;
+  --stroke-card: #3a3a3a;
+  --stroke-subtle: #333333;
+  --stroke-focus: #60cdff;
+
+  --text-primary: #f5f5f5;
+  --text-secondary: #9d9d9d;
+  --text-tertiary: #6d6d6d;
+  --text-on-accent: #003d73;
+
+  --accent: #60cdff;
+  --accent-hover: #4dc2f7;
+  --accent-dim: rgba(96, 205, 255, 0.10);
+  --accent-subtle: rgba(96, 205, 255, 0.06);
+
+  --danger: #ff6b6b;
+  --danger-dim: rgba(255, 107, 107, 0.10);
+
+  --toggle-on: #60cdff;
+  --toggle-off-bg: transparent;
+  --toggle-off-border: #9d9d9d;
+  --toggle-thumb: #d4d4d4;
+  --toggle-thumb-on: #003d73;
+
+  --badge-bg: rgba(255, 255, 255, 0.05);
+  --badge-text: #9d9d9d;
+
+  --scrollbar-thumb: rgba(255, 255, 255, 0.15);
+  --shadow-card: none;
+  --shadow-flyout: 0 8px 32px rgba(0, 0, 0, 0.36);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  font-family: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: var(--bg-app);
+  color: var(--text-primary);
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Scrollbar (Windows 11 thin style) ── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb);
+  opacity: 0.8;
+}
+
+/* ── Utility layers ── */
+@layer utilities {
+  .surface {
+    background: var(--bg-solid);
+    border: 1px solid var(--stroke);
+    box-shadow: var(--shadow-card);
+  }
+
+  .surface-card {
+    background: var(--bg-card);
+    border: 1px solid var(--stroke-card);
+    box-shadow: var(--shadow-card);
+  }
+
+  .surface-flyout {
+    background: var(--bg-solid);
+    border: 1px solid var(--stroke);
+    box-shadow: var(--shadow-flyout);
+  }
+}
